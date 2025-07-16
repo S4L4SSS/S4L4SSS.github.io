@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bienvenido - EcoHogar</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles_index.css"/>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+        
+    </head>
+    <body>
+        <header>
+            <div class="encabezado">
+                <nav>  
+                    <img class="logo" src="img/logo.jpg" alt="logo"/>
+                    <p class="encabezado-titulo">Eco Hogar</p>
+                    <ul class="links">
+                        <li><a href="#texto-intro">Inicio</a></li>
+                        <li><a href="tienda.html">Tienda</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="inspiracion.html">Inspiración</a></li>
+                        <li><a href="contacto.html" id="enlace-contacto">Contacto</a></li>
+                    </ul>
+                </nav>  
+            </div>
+        </header>
+        <main>
+            
+            <section class="intro">
+                    <video class="imagen-intro" autoplay loop muted playsinline>
+                    <source src="img/intro_hd.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                    </video>
+                    <div class="texto-intro" id="texto-intro">
+                        <p class="titulo-intro">Tu hogar, tu diseño</p>
+                        <p class="contenido-intro">Conoce la gran gama de productos que tenemos preparados para decorar el hogar a tu estilo. Cambia la forma de tu casa y personalizala a tu gusto.</p>
+                        <a href="tienda.html" class="explorar">Explorar productos</a>
+                    </div>
+            </section>
+            
+            <!-- DESCRIPCION DE LA MARCA -->
+            <div class="descripcion">
+                <!-- Imagen calidad -->
+                <div class="descripcion-mini">
+                <img class="icon" src="img/amor.png" alt="Calidad superior">
+                <p class="des-titulo">Calidad superior</p>
+                <p class="des-contenido-1">Usamos materiales duraderos y estilosos para cada pieza.</p>
+                </div>        
+                
+                <!-- Imagen medidas -->
+                <div class="descripcion-mini">
+                <img class="icon" src="img/regla.png" alt="Diseño personalizado">
+                <p class="des-titulo">Diseño personalizado</p>
+                <p class="des-contenido-1">Creamos muebles y decoraciones adaptadas a tus gustos y necesidades.</p>
+                </div>            
+                <!-- Imagen confianza -->
+                <div class="descripcion-mini">
+                <img class="icon" src="img/trofeo.png" alt="Confianza garantizada">
+                <p class="des-titulo">Confianza garantizada</p>
+                <p class="des-contenido-1">Ofrecemos un servicio confiable que asegura una inversión segura para tu espacio.</p>
+                </div>
+            </div>
+            
+            
+            <!-- CATEGORÍAS -->
+            <div class="carousel-container autoplay">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide"><img src="img/1.jpg" alt="Alfombra"></div>
+                    <div class="carousel-slide"><img src="img/2.jpeg" alt="Almohada"></div>
+                    <div class="carousel-slide"><img src="img/3.jpg" alt="Cocina"></div>
+                    <div class="carousel-slide"><img src="img/4.jpg" alt="Bar"></div>
+                    <div class="carousel-slide"><img src="img/5.jpg" alt="Cortina"></div>
+                    <div class="carousel-slide"><img src="img/6.jpg" alt="Espejo"></div>
+                </div>
+                <div class="carousel-buttons">
+                <button class="carousel-button" id="prevBtn">&#10094;</button>
+                <button class="carousel-button" id="nextBtn">&#10095;</button>
+                </div>
+            </div>
+            <!--Scripts-->
+    <script src="index.js"></script>
+            
+            <!-- VENTA DE PRODUCTOS -->
+            <div class="venta">
+                <img class="venta-imagen" src="img/almohada.png" alt="almohada"/>
+                <div class="venta-texto">
+                <p class="venta-subtitulo">Nueva colección</p>
+                <p class="venta-titulo">Nuevos diseños importados</p>
+                <p class="venta-contenido">Productos nuevos ya disponibles</p>
+                <a href="tienda.html" class="venta-boton">Ver todos los productos</a>
+                </div>
+            </div>
+            </main>
+        <footer class="footer">
+            <div class="footer-column">
+                <p class="pie-titulo">Contacto</p>
+                <p class="pie-contenido">PBX: (+51)957234566</p>
+                <p class="pie-contenido">¿Tienes alguna pregunta?<br>Contáctanos al correo:<br><a href="mailto:info@ecohogar.com">info@ecohogar.com</a></p>
+                <p class="pie-contenido">Dirección: Av. Herrera 204 Cerro Colorado, Arequipa, Perú</p>
+            </div>
+
+            <div class="footer-column">
+              <p class="pie-titulo">Cuenta</p>
+              <p class="pie-contenido">Productos</p>
+              <p class="pie-contenido">Mi cuenta</p>
+              <p class="pie-contenido">Carrito</p>
+              <p class="pie-contenido">Iniciar sesión</p>
+              <p class="pie-contenido">Ofertas</p>
+              <p class="pie-contenido">Checkout</p>
+            </div>
+
+            <div class="footer-column">
+              <p class="pie-titulo">Información</p>
+              <p class="pie-contenido">Nuevos productos</p>
+              <p class="pie-contenido">Política de privacidad</p>
+              <p class="pie-contenido">Términos y condiciones de compra</p>
+            </div>
+
+            <div class="footer-column">
+              <p class="pie-titulo">Recibe ofertas a tu correo</p>
+              <p class="pie-contenido">Suscríbete a nuestro boletín informativo.</p>
+              <input class="footer-input" type="text" placeholder="Tu dirección de correo electrónico">
+              <input class="footer-button" type="button" value="Suscribirse">
+            </div>
+        </footer>
+    </body>
+</html>

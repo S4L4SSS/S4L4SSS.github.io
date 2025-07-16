@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 20px;
+}
+
+.logo {
+    width: 100px;
+}
+
+.encabezado-titulo {
+    font-size: 30px;
+    font-family: 'Playfair Display', serif;
+    position: absolute;
+    text-align: right;
+    left: 120px;
+}
+
+.encabezado nav {
+  display: flex;
+  align-items: center;         /* Centra verticalmente todos los hijos */
+  justify-content: space-between;
+  flex-wrap: wrap;             /* Permite que se acomode mejor en pantallas pequeñas */
+  padding: 10px 20px;
+  background-color: white;  
+}
+
+/* Imagen del logo */
+.logo {
+  height: 60px;                /* Ajusta el alto, cambia según diseño */
+  width: auto;
+  margin-right: 15px;
+}
+
+/* Título */
+.encabezado-titulo {
+  font-size: 1.8rem;
+  margin: 0 20px 0 0;
+  flex-shrink: 0;              /* No se encoge */
+}
+
+/* Lista de navegación */
+.links {
+  display: flex;
+  gap: 15px;                   /* Espacio entre elementos */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.links li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  padding: 8px 12px;
+  transition: background 0.3s ease;
+}
+
+.links li a:hover {
+  background-color: #ddd;
+  border-radius: 5px;
+}
+
+.intro {
+    font-family: 'Playfair Display', serif;
+    background-color: #f8f8f8;
+    margin: 0;
+    padding: 20px;
+}
+
+
+h2 {
+  color: #2f4f4f;
+  margin-bottom: 10px;
+}
+
+.marquee-container {
+  background-color: #d2e6d2;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.inspiracion-lista ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.inspiracion-lista li {
+  margin-bottom: 10px;
+}
+
+.inspiracion-lista a {
+  text-decoration: none;
+  color: #2c7a7b;
+  font-weight: bold;
+}
+
+.inspiracion-lista a:hover {
+  text-decoration: underline;
+}

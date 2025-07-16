@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Contacto</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles_contacto.css"/>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+    </head>
+    <body>
+      <header>
+            <div class="encabezado">
+                <nav>  
+                    <img class="logo" src="img/logo.jpg" alt="logo"/>
+                    <p class="encabezado-titulo">Eco Hogar</p>
+                    <ul class="links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tienda.html">Tienda</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="inspiracion.html">Inspiración</a></li>
+                        <li><a href="contacto.html" id="enlace-contacto">Contacto</a></li>
+                    </ul>
+                </nav>  
+            </div>
+        </header>
+        <section class="encabezado-secundario">
+          <img src="img/sala.jpg" alt="sala">
+          <h2 class="titulo">Contacto</h2>
+        </section>
+        <div id="seccion-contacto">
+            
+            <div class="info-contacto">
+            <div class="direccion">
+              <img src="img/brujula.png" alt="brújula">
+              <p>
+                <strong>Dirección</strong><br>
+                Avenida Petapa 30-17 zona 12,<br>
+                Guatemala City, Guatemala
+              </p>
+            </div>
+            <div class="correo">
+              <img src="img/correo.png" alt="correo">
+              <p>
+                <strong>Correo electrónico</strong><br>
+                <a href="mailto:info@decorahogargt.com">info@decorahogargt.com</a><br>
+                <a href="mailto:ventas@decorahogargt.com">ventas@decorahogargt.com</a>
+              </p>
+            </div>
+            <div class="telefono">
+              <img src="img/teléfono.png" alt="teléfono">
+              <p>
+                <strong>PBX</strong><br>
+                (+51)957234566
+              </p>
+            </div>
+            <div class="whatsapp">
+              <img src="img/whatsapp.png" alt="WhatsApp">
+              <p>
+                <strong>WhatsApp</strong><br>
+                (+51) 987789666
+              </p>
+            </div>
+          </div>
+        <form class="formulario-contacto">
+            <div>
+              <label for="nombre">Nombre*</label>
+              <input type="text" id="nombre" name="nombre" required>
+            </div>
+            <div>
+              <label for="celular">Celular</label>
+              <input type="tel" id="celular" name="celular">
+            </div>
+            <div>
+              <label for="correo">Correo electrónico*</label>
+              <input type="email" id="correo" name="correo" required>
+            </div>
+            <div>
+              <label for="asunto">Asunto*</label>
+              <input type="text" id="asunto" name="asunto" required>
+            </div>
+            <div>
+              <label for="mensaje">Comentario o mensaje</label>
+              <textarea id="mensaje" name="mensaje"></textarea>
+            </div>
+            <button type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+    </body>
+</html>

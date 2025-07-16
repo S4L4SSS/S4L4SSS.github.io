@@ -1,0 +1,519 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 20px;
+}
+
+.logo {
+    width: 100px;
+}
+
+.encabezado-titulo {
+    font-size: 30px;
+    font-family: 'Playfair Display', serif;
+    position: absolute;
+    text-align: right;
+    left: 120px;
+}
+
+.encabezado nav {
+  display: flex;
+  align-items: center;         /* Centra verticalmente todos los hijos */
+  justify-content: space-between;
+  flex-wrap: wrap;             /* Permite que se acomode mejor en pantallas pequeñas */
+  padding: 10px 20px;
+  background-color: white;  
+}
+
+/* Imagen del logo */
+.logo {
+  height: 60px;                /* Ajusta el alto, cambia según diseño */
+  width: auto;
+  margin-right: 15px;
+}
+
+/* Título */
+.encabezado-titulo {
+  font-size: 1.8rem;
+  margin: 0 20px 0 0;
+  flex-shrink: 0;              /* No se encoge */
+}
+
+/* Lista de navegación */
+.links {
+  display: flex;
+  gap: 15px;                   /* Espacio entre elementos */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.links li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  padding: 8px 12px;
+  transition: background 0.3s ease;
+}
+
+.links li a:hover {
+  background-color: #ddd;
+  border-radius: 5px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .encabezado nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .links li a {
+    width: 100%;
+  }
+}
+
+.productos-destacados {
+  padding: 20px;
+}
+
+.productos-destacados h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+}
+
+.lista-productos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adaptativo a diferentes tamaños de pantalla */
+  gap: 20px;
+}
+
+.producto {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  overflow: hidden; /* Para que la imagen respete el border-radius */
+  display: flex;
+  flex-direction: column; /* Apila la imagen y la información */
+}
+
+.imagen-producto {
+  width: 100%;
+  height: auto; /* Mantiene la proporción de la imagen */
+}
+
+.imagen-producto img {
+  display: block; /* Evita espacio extra debajo de la imagen */
+  width: 100%;
+  height: auto;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.info-producto {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Espacia el texto y el botón */
+  flex-grow: 1; /* Ocupa el espacio restante */
+}
+
+.info-producto h3 {
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.info-producto .precio {
+  color: #007bff;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.info-producto .boton-carrito {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  text-align: center; /* Asegura que el texto esté centrado */
+}
+
+.info-producto .boton-carrito:hover {
+  background-color: #0056b3;
+}
+
+/* --- Estilos para la Ventana Flotante (Modal) --- */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed; /* Permanece en la misma posición al hacer scroll */
+    z-index: 1000; /* Se superpone a todo lo demás */
+    left: 0;
+    top: 0;
+    width: 100%; /* Cubre todo el ancho */
+    height: 100%; /* Cubre toda la altura */
+    overflow: auto; /* Permite scroll si el contenido es demasiado grande */
+    background-color: rgba(0,0,0,0.6); /* Fondo semi-transparente oscuro */
+    display: flex; /* Para centrar el contenido */
+    align-items: center; /* Centrar verticalmente */
+    justify-content: center; /* Centrar horizontalmente */
+    animation: fadeInModal 0.5s ease-out; /* Animación de aparición del fondo */
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: auto; /* Centrar el contenido */
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%; /* Ancho responsivo */
+    max-width: 500px; /* Ancho máximo para pantallas grandes */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    text-align: center;
+    animation: slideInModal 0.6s ease-out; /* Animación de aparición del contenido */
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 35px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    color: #2c3e50; /* Color primario de tu paleta */
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+.oferta-info {
+    margin-bottom: 25px;
+}
+
+.oferta-info img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.oferta-info h3 {
+    font-size: 1.8em;
+    color: #16a085; /* Color secundario de tu paleta */
+    margin-bottom: 5px;
+}
+
+.oferta-info .oferta-precio {
+    font-size: 1.5em;
+    color: #e67e22; /* Color de acento de tu paleta */
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.oferta-info .oferta-descripcion {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.5;
+}
+
+.boton-oferta {
+    background-color: #e67e22; /* Color de acento de tu paleta */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: auto; /* Ajusta al contenido */
+}
+
+.boton-oferta:hover {
+    background-color: #d35400; /* Un tono más oscuro del acento */
+    transform: translateY(-2px);
+}
+
+/* Animaciones para el modal */
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInModal {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive para el modal */
+@media (max-width: 600px) {
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+    .modal-content h2 {
+        font-size: 1.5em;
+    }
+    .oferta-info h3 {
+        font-size: 1.3em;
+    }
+    .oferta-info .oferta-precio {
+        font-size: 1.2em;
+    }
+    .oferta-info .oferta-descripcion {
+        font-size: 0.95em;
+    }
+    .boton-oferta {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}
+
+/* --- Estilos para la Ventana Flotante (Modal) - Mantenidos del ejemplo anterior --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInModal 0.5s ease-out;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    text-align: center;
+    animation: slideInModal 0.6s ease-out;
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 35px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+.oferta-info {
+    margin-bottom: 25px;
+}
+
+.oferta-info img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.oferta-info h3 {
+    font-size: 1.8em;
+    color: #16a085;
+    margin-bottom: 5px;
+}
+
+.oferta-info .oferta-precio {
+    font-size: 1.5em;
+    color: #e67e22;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.oferta-info .oferta-descripcion {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.5;
+}
+
+.boton-oferta {
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: auto;
+}
+
+.boton-oferta:hover {
+    background-color: #d35400;
+    transform: translateY(-2px);
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInModal {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+    .modal-content h2 {
+        font-size: 1.5em;
+    }
+    .oferta-info h3 {
+        font-size: 1.3em;
+    }
+    .oferta-info .oferta-precio {
+        font-size: 1.2em;
+    }
+    .oferta-info .oferta-descripcion {
+        font-size: 0.95em;
+    }
+    .boton-oferta {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}
+
+
+/* --- NUEVOS ESTILOS para el filtro de categorías --- */
+
+.filtros-categorias {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 10px;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex; /* Para organizar los botones en fila */
+    flex-wrap: wrap; /* Permitir que los botones salten de línea en pantallas pequeñas */
+    justify-content: center; /* Centrar los botones */
+    gap: 10px; /* Espacio entre botones */
+}
+
+.filtro-btn {
+    background-color: #e0e0e0; /* Gris claro */
+    color: #555;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px; /* Bordes más redondeados */
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.filtro-btn:hover {
+    background-color: #ccc;
+    transform: translateY(-2px);
+}
+
+.filtro-btn.active {
+    background-color: #16a085; /* Tu color secundario */
+    color: white;
+    box-shadow: 0 2px 8px rgba(22, 160, 133, 0.4); /* Sombra para el botón activo */
+    transform: translateY(-1px); /* Ligeramente elevado */
+}
+
+/* Ocultar productos por defecto para que JavaScript los maneje */
+.producto[style="display: none;"] {
+    animation: fadeOutProduct 0.3s ease-out forwards; /* Animación de salida */
+}
+
+/* Animación para que los productos aparezcan y desaparezcan suavemente */
+@keyframes fadeInProduct {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOutProduct {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(10px); }
+}
+
+/* Modificar la regla de .producto para que use la animación de entrada */
+.producto {
+    /* ... tus estilos existentes de .producto ... */
+    display: flex; /* Asegura que el display inicial sea flex para la animación de entrada */
+    animation: fadeInProduct 0.5s ease-out; /* Animación de entrada por defecto */
+}
+
+/* Media query para los filtros en pantallas pequeñas */
+@media (max-width: 600px) {
+    .filtros-categorias {
+        justify-content: flex-start; /* Alinea a la izquierda en móviles */
+        padding: 10px 5px; /* Menos padding horizontal */
+        overflow-x: auto; /* Permite scroll horizontal si hay muchos botones */
+        -webkit-overflow-scrolling: touch; /* Suaviza el scroll en iOS */
+    }
+    .filtro-btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+        flex-shrink: 0; /* Evita que los botones se encojan */
+    }
+}
