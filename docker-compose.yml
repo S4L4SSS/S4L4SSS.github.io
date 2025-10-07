@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  db:
+    image: mysql:8.0
+    container_name: petstore-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: petstore
+      MYSQL_USER: petuser
+      MYSQL_PASSWORD: petpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./.mysql:/var/lib/mysql
+      - ./apps/backend/db/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ./apps/backend/db/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
